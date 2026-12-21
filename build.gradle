@@ -1,0 +1,47 @@
+plugins {
+    id 'base'
+    id 'maven-publish'
+}
+
+group = 'com.github.ChenZhenChun'
+version = System.getenv('VERSION') ?: 'v1.0.0'
+
+// Keep the original SDK intact. Package only the manifest needed for local BLE.
+// In particular, do not export the service or inherit the demo's application attributes.
+def bleAar = tasks.register('bleAar', Zip) {
+    archiveExtension = 'aar'
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from(zipTree('android/ChipletRing-1.8.7-release.aar')) {
+        exclude 'AndroidManifest.xml'
+    }
+    from('android/AndroidManifest.xml')
+}
+
+publishing {
+    publications {
+        sdk(MavenPublication) {
+            artifactId = rootProject.name
+            artifact(bleAar)
+            pom {
+                name = 'Yongxin Ring Android SDK'
+                description = 'ChipletRing 1.8.7 for local Android BLE operations.'
+                packaging = 'aar'
+                withXml {
+                    def dependencies = asNode().appendNode('dependencies')
+                    [
+                        ['androidx.localbroadcastmanager', 'localbroadcastmanager', '1.1.0'],
+                        ['androidx.core', 'core', '1.8.0'],
+                        ['org.greenrobot', 'greendao', '3.3.0'],
+                        ['com.google.code.gson', 'gson', '2.11.0']
+                    ].each { coordinate ->
+                        def dependency = dependencies.appendNode('dependency')
+                        dependency.appendNode('groupId', coordinate[0])
+                        dependency.appendNode('artifactId', coordinate[1])
+                        dependency.appendNode('version', coordinate[2])
+                    }
+                }
+            }
+        }
+    }
+}
