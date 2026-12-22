@@ -1,1 +1,3 @@
 2e9a222c914a885d7ba91610d95a766c9395c55c5fe1b896f5d708a4379e5036  android/ChipletRing-1.8.7-release.aar
+f3fd95097e26520752add7dd43f2beea529e17a556fc2e4b0a4cb674a3f880e5  ios/Frameworks/BCLRingSDK.xcframework/ios-arm64/BCLRingSDK.framework/BCLRingSDK
+7eb8cce3460d382ce289c8b08a4d270156215745ca17fd7819fd80d86b9c7018  ios/Frameworks/BCLRingSDK.xcframework/ios-arm64_x86_64-simulator/BCLRingSDK.framework/BCLRingSDK
